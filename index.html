@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajeev &amp; Monisha - Wedding Invitation</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Wedding Invitation of Sajeev R S and Monisha V P on June 14, 2027. Join us to celebrate our love.">
+    <meta name="keywords" content="Sajeev Monisha Wedding, Wedding Invitation Online, Sajeev RS, Monisha VP">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #4A0E17;
+            --primary-light: #6A1B29;
+            --gold: #D4AF37;
+            --gold-light: #FFDF73;
+            --gold-dark: #AA7C11;
+            --bg-dark: #1E0509;
+            --cream: #FFFDF9;
+            --text-muted: #E2D1B9;
+            --font-display: 'Cinzel', serif;
+            --font-fancy: 'Cinzel Decorative', serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --border-gold: 1px solid rgba(214, 175, 55, 0.4);
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html,
+        body {
+            background-color: var(--bg-dark);
+            color: var(--cream);
+            font-family: var(--font-serif);
+            font-size: 18px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* Utility Styles */
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .gold-border {
+            border: 1px solid var(--gold);
+            position: relative;
+        }
+
+        .gold-border::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid rgba(214, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+        /* Floating Sparkles Background */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* App Container */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        /* Music Controls */
+        .audio-control {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+            background: rgba(74, 14, 23, 0.75);
+            border: 1px solid var(--gold);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+            color: var(--gold-light);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        .audio-control.playing i {
+            animation: pulse-music 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-music {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Preloader / Invitation Cover */
+        #invitation-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary) 100%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 1s cubic-bezier(0.77, 0, 0.175, 1), visibility 1s;
+        }
+
+        #invitation-cover.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cover-content {
+            max-width: 480px;
+            width: 100%;
+            padding: 40px 24px;
+            border-radius: 8px;
+            background: rgba(30, 5, 9, 0.85);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(214, 175, 55, 0.2);
+            animation: fadeInUp 1.2s ease;
+            position: relative;
+        }
+
+        .cover-monogram {
+            font-family: var(--font-fancy);
+            font-size: clamp(2rem, 8vw, 3rem);
+            margin-bottom: 20px;
+            color: var(--gold);
+            animation: breathe 3s infinite alternate;
+        }
+
+        .cover-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border: none;
+            color: var(--bg-dark);
+            padding: 12px 30px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+            width: 100%;
+            max-width: 220px;
+        }
+
+        .cover-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 80px 24px 60px;
+        }
+
+        .hero-border {
+            position: absolute;
+            top: 15px;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+        .hero-border::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
+            right: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        /* Decorative Corners */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: var(--gold);
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .top-left {
+            top: 20px;
+            left: 20px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .top-right {
+            top: 20px;
+            right: 20px;
+            border-width: 2px 2px 0 0;
+        }
+
+        .bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-width: 0 0 2px 2px;
+        }
+
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .hero-sub {
+            font-family: var(--font-sans);
+            font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            animation: fadeIn 2s ease;
+        }
+
+        .hero-names {
+            font-family: var(--font-fancy);
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 20px 0;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .hero-description {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            font-style: italic;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto 40px;
+            color: var(--cream);
+            animation: fadeIn 3s ease;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            color: var(--gold);
+            font-size: 1.5rem;
+            z-index: 5;
+        }
+
+        /* Couple Photo Section */
+        .couple-photo-section {
+            padding: 0 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .couple-photo-frame {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.15);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .couple-photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 6px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .couple-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 480px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .couple-photo-frame:hover .couple-photo {
+            transform: scale(1.03);
+        }
+
+        .couple-photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px 20px;
+            background: linear-gradient(to top, rgba(30, 5, 9, 0.85) 0%, transparent 100%);
+            z-index: 3;
+        }
+
+        .photo-names {
+            font-family: var(--font-fancy);
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            letter-spacing: 2px;
+        }
+
+        .photo-date {
+            font-family: var(--font-sans);
+            font-size: clamp(0.65rem, 2vw, 0.75rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+
+        /* Sections General Layout */
+        .section-container {
+            padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 40px);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+            position: relative;
+        }
+
+        .section-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '♦';
+            display: block;
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-top: 10px;
+            letter-spacing: 0;
+        }
+
+        /* Glassmorphic Cards */
+        .elegant-card {
+            background: rgba(74, 14, 23, 0.45);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: clamp(24px, 6vw, 40px) clamp(16px, 5vw, 30px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        /* Scratch Card Section */
+        .scratch-card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--gold);
+        }
+
+        .scratch-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2D050B 0%, #4D0E17 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .scratch-date-title {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .scratch-date-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            color: var(--cream);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            cursor: pointer;
+            touch-action: none;
+            transition: opacity 0.5s ease;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scratch-canvas.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scratch-instruction {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: var(--text-muted);
+            margin-top: 15px;
+            padding: 0 10px;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .countdown-item {
+            background: rgba(30, 5, 9, 0.6);
+            border: 1px solid rgba(214, 175, 55, 0.2);
+            padding: clamp(10px, 3vw, 15px);
+            border-radius: 4px;
+            min-width: clamp(60px, 15vw, 75px);
+            backdrop-filter: blur(4px);
+            flex: 0 0 auto;
+        }
+
+        .countdown-value {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            font-weight: 700;
+            color: var(--gold-light);
+            display: block;
+        }
+
+        .countdown-label {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Couple / Details Section */
+        .couple-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+
+        .couple-card {
+            background: rgba(74, 14, 23, 0.45);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: clamp(20px, 5vw, 35px) clamp(16px, 4vw, 25px);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+            text-align: left;
+        }
+
+        .couple-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .couple-title {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .couple-name {
+            font-family: var(--font-fancy);
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .couple-address-title {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .couple-address {
+            font-family: var(--font-serif);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            color: var(--cream);
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* Venue Map Cards */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .venue-card {
+            background: rgba(74, 14, 23, 0.45);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: clamp(20px, 5vw, 35px) clamp(16px, 4vw, 25px);
+            text-align: center;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .venue-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .venue-icon {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .venue-name {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            margin-bottom: 10px;
+        }
+
+        .venue-details {
+            font-family: var(--font-serif);
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 10px 16px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .map-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* RSVP Section Styling */
+        .rsvp-wrapper {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .rsvp-question {
+            font-family: var(--font-serif);
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--cream);
+        }
+
+        .rsvp-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .rsvp-btn {
+            padding: 12px 24px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            max-width: 160px;
+        }
+
+        .rsvp-btn.yes {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border: none;
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+
+        .rsvp-btn.yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .rsvp-btn.no {
+            background: transparent;
+            border: 1px solid rgba(214, 175, 55, 0.5);
+            color: var(--gold-light);
+        }
+
+        .rsvp-btn.no:hover {
+            background: rgba(214, 175, 55, 0.15);
+            border-color: var(--gold-light);
+        }
+
+        /* RSVP Result Cards */
+        .rsvp-result {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+            margin-top: 20px;
+            border-top: 1px dashed rgba(214, 175, 55, 0.3);
+            padding-top: 30px;
+        }
+
+        .rsvp-result.active {
+            display: block;
+        }
+
+        .yes-message {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        .yes-subtext {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            color: var(--cream);
+            margin-bottom: 25px;
+        }
+
+        .no-message {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            color: var(--cream);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .qr-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .qr-image {
+            width: clamp(140px, 40vw, 180px);
+            height: clamp(140px, 40vw, 180px);
+            display: block;
+        }
+
+        .upi-details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(30, 5, 9, 0.5);
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: 1px solid rgba(214, 175, 55, 0.2);
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .upi-id {
+            font-family: var(--font-sans);
+            font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+            color: var(--gold-light);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            transition: color 0.2s;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            color: var(--gold-light);
+        }
+
+        /* Toast Alert */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(30, 5, 9, 0.95);
+            border: 1px solid var(--gold);
+            color: var(--cream);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(15, 2, 4, 0.8);
+            border-top: 1px solid rgba(214, 175, 55, 0.15);
+            font-family: var(--font-serif);
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes breathe {
+            0% {
+                transform: scale(0.98);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* ===========================
+           LIGHTBOX MODAL
+           =========================== */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(10, 1, 2, 0.96);
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 92vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2), 0 20px 60px rgba(0, 0, 0, 0.8);
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-caption {
+            margin-top: 16px;
+            font-family: var(--font-fancy);
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 1;
+        }
+
+        .lightbox-close:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: scale(1.1);
+        }
+
+        /* Click hint on photo */
+        .couple-photo-frame {
+            cursor: zoom-in;
+        }
+
+        .photo-click-hint {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(30, 5, 9, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            pointer-events: none;
+        }
+
+        /* ===========================
+           MOBILE RESPONSIVE STYLES
+           =========================== */
+        @media (max-width: 640px) {
+
+            html,
+            body {
+                font-size: 15px;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 70px 16px 60px;
+            }
+
+            /* Hero text explicitly sized for mobile */
+            .hero-sub {
+                font-size: 0.6rem;
+                letter-spacing: 3px;
+            }
+
+            .hero-names {
+                font-size: 2rem;
+                margin: 14px 0;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .hero-border {
+                top: 10px;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+            }
+
+            .corner-decoration {
+                width: 22px;
+                height: 22px;
+            }
+
+            .top-left {
+                top: 14px;
+                left: 14px;
+            }
+
+            .top-right {
+                top: 14px;
+                right: 14px;
+            }
+
+            .bottom-left {
+                bottom: 14px;
+                left: 14px;
+            }
+
+            .bottom-right {
+                bottom: 14px;
+                right: 14px;
+            }
+
+            /* Section titles */
+            .section-title {
+                font-size: 1.4rem;
+                letter-spacing: 1px;
+                margin-bottom: 22px;
+            }
+
+            /* Couple grid - stack on mobile */
+            .couple-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            /* Venue grid - stack on mobile */
+            .venue-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            /* Scratch card - full width on mobile */
+            .scratch-card-wrapper {
+                max-width: 100%;
+            }
+
+            /* Countdown items */
+            .countdown-container {
+                gap: 8px;
+            }
+
+            .countdown-value {
+                font-size: 1.4rem;
+            }
+
+            .countdown-label {
+                font-size: 0.55rem;
+            }
+
+            /* RSVP */
+            .rsvp-question {
+                font-size: 1.05rem;
+                margin-bottom: 22px;
+            }
+
+            .rsvp-btns {
+                gap: 10px;
+            }
+
+            .rsvp-btn {
+                flex: 1;
+                min-width: 100px;
+                max-width: 48%;
+                padding: 11px 10px;
+                font-size: 0.72rem;
+                letter-spacing: 1px;
+            }
+
+            .yes-message {
+                font-size: 1.2rem;
+            }
+
+            .yes-subtext,
+            .no-message {
+                font-size: 0.95rem;
+            }
+
+            /* Couple photo */
+            .couple-photo-frame {
+                border-radius: 8px;
+            }
+
+            .couple-photo {
+                max-height: 300px;
+            }
+
+            .photo-names {
+                font-size: 1.1rem;
+            }
+
+            .photo-date {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+
+            /* Couple card */
+            .couple-title {
+                font-size: 0.65rem;
+                letter-spacing: 2px;
+            }
+
+            .couple-name {
+                font-size: 1.3rem;
+                margin-bottom: 14px;
+            }
+
+            .couple-address {
+                font-size: 0.9rem;
+            }
+
+            /* Venue card */
+            .venue-icon {
+                font-size: 1.5rem;
+            }
+
+            .venue-name {
+                font-size: 1rem;
+            }
+
+            .venue-details {
+                font-size: 0.85rem;
+            }
+
+            .map-btn {
+                font-size: 0.68rem;
+                padding: 9px 12px;
+            }
+
+            /* Section padding */
+            .section-container {
+                padding: 36px 14px;
+            }
+
+            /* Elegant card */
+            .elegant-card {
+                padding: 22px 14px;
+            }
+
+            /* Couple card */
+            .couple-card {
+                padding: 18px 14px;
+            }
+
+            /* Venue card */
+            .venue-card {
+                padding: 18px 14px;
+            }
+
+            /* Cover content */
+            .cover-content {
+                padding: 28px 18px;
+            }
+
+            /* Scratch card text */
+            .scratch-date-title {
+                font-size: 0.65rem;
+                letter-spacing: 2px;
+            }
+
+            .scratch-date-text {
+                font-size: 1.5rem;
+            }
+
+            .scratch-instruction {
+                font-size: 0.9rem;
+            }
+
+            /* Audio btn position */
+            .audio-control {
+                top: 12px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+            }
+
+            /* Footer */
+            .footer {
+                padding: 28px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero-names {
+                font-size: 1.6rem;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .countdown-item {
+                min-width: 52px;
+                padding: 8px 6px;
+            }
+
+            .countdown-value {
+                font-size: 1.1rem;
+            }
+
+            .couple-name {
+                font-size: 1.1rem;
+            }
+
+            .rsvp-btn {
+                font-size: 0.65rem;
+                padding: 10px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sparkles Canvas Background -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Music Player Audio -->
+    <audio id="wedding-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-293.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Audio Control -->
+    <div class="audio-control" id="audio-btn" title="Toggle Music">
+        <i class="fa-solid fa-music"></i>
+    </div>
+
+    <!-- Preloader/Cover Screen -->
+    <div id="invitation-cover">
+        <div class="cover-content">
+            <div class="cover-monogram">S &amp; M</div>
+            <h2 class="gold-text"
+                style="font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.8rem); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;">
+                The Wedding Celebration</h2>
+            <p
+                style="font-family: var(--font-serif); font-size: clamp(0.95rem, 3vw, 1.1rem); font-style: italic; color: var(--text-muted); margin-bottom: 20px;">
+                Of Sajeev &amp; Monisha</p>
+            <button class="cover-btn" id="open-btn">Open Invitation</button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-border"></div>
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <span class="hero-sub">Save The Date</span>
+            <h1 class="hero-names gold-text">Sajeev R S<br>&amp;<br>Monisha V P</h1>
+            <p class="hero-description">We invite you to share in our joy as we exchange wedding vows and begin our new
+                journey together.</p>
+
+            <div class="scroll-indicator" id="scroll-arrow">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Couple Photo Section -->
+        <section class="couple-photo-section section-container" id="couple-photo">
+            <div class="couple-photo-frame" id="photo-frame" role="button" aria-label="View full size photo"
+                tabindex="0">
+                <span class="photo-click-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to enlarge</span>
+                <img class="couple-photo" id="couple-img" src="real_couple.jpg" alt="Sajeev and Monisha" loading="lazy">
+                <div class="couple-photo-overlay">
+                    <div class="photo-names gold-text">Sajeev &amp; Monisha</div>
+                    <div class="photo-date">14 June 2027 · Forever Together</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+            <div class="lightbox-inner">
+                <button class="lightbox-close" id="lightbox-close" aria-label="Close"><i
+                        class="fa-solid fa-xmark"></i></button>
+                <img class="lightbox-img" src="real_couple.jpg" alt="Sajeev and Monisha - Full Size">
+                <div class="lightbox-caption gold-text">Sajeev &amp; Monisha &nbsp;♦&nbsp; 14 June 2027</div>
+            </div>
+        </div>
+
+        <!-- Date Reveal Scratch Card Section -->
+        <section class="section-container" id="reveal-date">
+            <h2 class="section-title gold-text">Scratch to Reveal</h2>
+            <div class="elegant-card" style="max-width: 500px;">
+                <p style="font-family: var(--font-serif); font-size: clamp(0.95rem, 3vw, 1.1rem); margin-bottom: 20px;">
+                    We have a special
+                    surprise! Scratch the card below to reveal the date of our wedding.</p>
+
+                <div class="scratch-card-wrapper">
+                    <!-- Underneath Background (The Date) -->
+                    <div class="scratch-card-bg">
+                        <div class="scratch-date-title">The Wedding Date</div>
+                        <div class="scratch-date-text gold-text">14 JUNE 2027</div>
+                    </div>
+                    <!-- Overlaid Scratchable Canvas -->
+                    <canvas class="scratch-canvas" id="scratch-canvas" width="320" height="200"></canvas>
+                </div>
+                <div class="scratch-instruction" id="scratch-hint">Scratch with your mouse or finger on the gold card!
+                </div>
+
+                <!-- Hidden countdown till revealed -->
+                <div id="countdown-wrapper"
+                    style="opacity: 0; pointer-events: none; transition: opacity 1s ease; height: 0; overflow: hidden;">
+                    <div class="countdown-container">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">00</span>
+                            <span class="countdown-label">Hrs</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">00</span>
+                            <span class="countdown-label">Mins</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">00</span>
+                            <span class="countdown-label">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Groom and Bride Details Section -->
+        <section class="section-container" id="couple">
+            <h2 class="section-title gold-text">The Happy Couple</h2>
+
+            <div class="couple-grid">
+                <!-- Groom Card -->
+                <div class="couple-card">
+                    <div class="couple-title">Groom</div>
+                    <div class="couple-name gold-text">Sajeev R S</div>
+                    <hr style="border: 0; border-top: 1px solid rgba(214, 175, 55, 0.2); margin: 15px 0;">
+                    <div class="couple-address-title">Home Address</div>
+                    <div class="couple-address">
+                        Manjavilai,Meenachel,
+                        Kaliyikkavila - 629153
+
+                    </div>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="couple-card">
+                    <div class="couple-title">Bride</div>
+                    <div class="couple-name gold-text">Monisha V P</div>
+                    <hr style="border: 0; border-top: 1px solid rgba(214, 175, 55, 0.2); margin: 15px 0;">
+                    <div class="couple-address-title">Home Address</div>
+                    <div class="couple-address">
+                        chemmanvilai mathoorkonam
+                        Arumanai - 629151
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venues & Directions Section -->
+        <section class="section-container" id="location">
+            <h2 class="section-title gold-text">Venues &amp; Locations</h2>
+            <div class="venue-grid">
+                <!-- Wedding Card -->
+                <div class="venue-card">
+                    <div>
+                        <div class="venue-icon"><i class="fa-solid fa-church"></i></div>
+                        <h3 class="venue-name gold-text">Wedding Ceremony</h3>
+                        <p class="venue-details">
+                            <i class="fa-regular fa-calendar-days" style="margin-right: 5px;"></i> Monday, 14 June
+                            2027<br>
+                            <i class="fa-solid fa-location-dot" style="margin-right: 5px;"></i> Auditorium Location
+                        </p>
+                    </div>
+                    <a href="https://share.google/k3lvBnheOTyhfnGKV" target="_blank" rel="noopener noreferrer"
+                        class="map-btn">
+                        Get Directions <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Reception Card -->
+                <div class="venue-card">
+                    <div>
+                        <div class="venue-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <h3 class="venue-name gold-text">Reception</h3>
+                        <p class="venue-details">
+                            <i class="fa-regular fa-calendar-days" style="margin-right: 5px;"></i> Monday, 14 June
+                            2027<br>
+                            <i class="fa-solid fa-location-dot" style="margin-right: 5px;"></i> Reception Venue Location
+                        </p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/STnrFUowVqYhtESU7" target="_blank" rel="noopener noreferrer"
+                        class="map-btn">
+                        Get Directions <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & Interactive blessings Section -->
+        <section class="section-container" id="rsvp">
+            <h2 class="section-title gold-text">RSVP</h2>
+            <div class="elegant-card rsvp-wrapper">
+                <p class="rsvp-question">Will you honor us with your presence on our special day?</p>
+
+                <div class="rsvp-btns">
+                    <button class="rsvp-btn yes" id="rsvp-yes">Yes, Attend</button>
+                    <button class="rsvp-btn no" id="rsvp-no">No, Unable</button>
+                </div>
+
+                <!-- Response for Yes -->
+                <div class="rsvp-result" id="result-yes">
+                    <div class="yes-message">Waiting eagerly to see you!</div>
+                    <p class="yes-subtext">Thank you for accepting our invitation. Your presence will make our day truly
+                        unforgettable.</p>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sajeev+%26+Monisha+Wedding&dates=20270614T043000Z/20270614T163000Z&details=Wedding+Ceremony+of+Sajeev+and+Monisha.+Please+join+us!&location=Vilavancode,+Meenachel"
+                        target="_blank" class="map-btn" style="max-width: 250px; margin: 0 auto;">
+                        <i class="fa-regular fa-calendar-plus"></i> Add to Calendar
+                    </a>
+                </div>
+
+                <!-- Response for No -->
+                <div class="rsvp-result" id="result-no">
+                    <p class="no-message">We will truly miss you on our special day! If you wish to send your blessings
+                        or a wedding gift to the couple, you may scan the GPay QR code below:</p>
+
+                    <div class="qr-card">
+                        <!-- Generates QR code targeting Sajeev & Monisha GPay (UPI ID: 7598887669@ybl) -->
+                        <img class="qr-image"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D7598887669%40ybl%26pn%3DSajeev%2520And%2520Monisha%26tn%3DWedding%2520Blessing%26cu%3DINR"
+                            alt="GPay QR Code">
+                    </div>
+
+                    <div class="upi-details">
+                        <span class="upi-id">7598887669@ybl</span>
+                        <button class="copy-btn" id="copy-upi" title="Copy UPI ID">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Sajeev &amp; Monisha Wedding Celebration • June 14, 2027</p>
+        <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.6;">Designed with love &amp; blessings.</p>
+    </footer>
+
+    <!-- Copy notification toast -->
+    <div class="toast" id="toast">UPI ID Copied to Clipboard!</div>
+
+    <script>
+        // Main Invitation Application Logic
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Elements
+            const cover = document.getElementById('invitation-cover');
+            const openBtn = document.getElementById('open-btn');
+            const audio = document.getElementById('wedding-music');
+            const audioBtn = document.getElementById('audio-btn');
+            const scratchCanvas = document.getElementById('scratch-canvas');
+            const ctx = scratchCanvas.getContext('2d');
+            const scrollArrow = document.getElementById('scroll-arrow');
+
+            let musicPlaying = false;
+            let scratchFinished = false;
+
+            // Handle Open Envelope (autoplay bypass)
+            openBtn.addEventListener('click', () => {
+                cover.classList.add('fade-out');
+
+                // Play audio
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    audioBtn.classList.add('playing');
+                }).catch(e => {
+                    console.log("Autoplay audio blocked or failed: ", e);
+                });
+            });
+
+            // Scroll indicator click
+            scrollArrow.addEventListener('click', () => {
+                document.getElementById('reveal-date').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Music Button Toggle
+            audioBtn.addEventListener('click', () => {
+                if (musicPlaying) {
+                    audio.pause();
+                    audioBtn.classList.remove('playing');
+                    musicPlaying = false;
+                } else {
+                    audio.play().then(() => {
+                        audioBtn.classList.add('playing');
+                        musicPlaying = true;
+                    }).catch(e => console.error("Error playing audio: ", e));
+                }
+            });
+
+            // 1. Setup Sparkles Background Canvas
+            const sparkleCanvasEl = document.getElementById('sparkle-canvas');
+            const sCtx = sparkleCanvasEl.getContext('2d');
+            // FIX: use fewer sparkles on mobile to save CPU/battery
+            const sparkleCount = window.innerWidth < 640 ? 25 : 50;
+            let sparkles = [];
+
+            function resizeSparkleCanvas() {
+                sparkleCanvasEl.width = window.innerWidth;
+                sparkleCanvasEl.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeSparkleCanvas);
+            resizeSparkleCanvas();
+
+            class Sparkle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * sparkleCanvasEl.width;
+                    this.y = Math.random() * sparkleCanvasEl.height + sparkleCanvasEl.height;
+                    this.size = Math.random() * 2 + 1;
+                    this.speedY = -(Math.random() * 0.8 + 0.3);
+                    this.speedX = Math.random() * 0.4 - 0.2;
+                    this.alpha = Math.random() * 0.5 + 0.3;
+                    this.maxLife = Math.random() * 300 + 200;
+                    this.life = 0;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.life++;
+                    if (this.life >= this.maxLife || this.y < 0) { this.reset(); }
+                }
+            }
+
+            for (let i = 0; i < sparkleCount; i++) { sparkles.push(new Sparkle()); }
+
+            function animateSparkles() {
+                sCtx.clearRect(0, 0, sparkleCanvasEl.width, sparkleCanvasEl.height);
+                // FIX: batch all sparkles in a single path with shared state — avoids save/restore per particle
+                sCtx.shadowBlur = 5;
+                sCtx.shadowColor = '#D4AF37';
+                sCtx.fillStyle = '#FFDF73';
+                for (let i = 0; i < sparkles.length; i++) {
+                    const s = sparkles[i];
+                    s.update();
+                    sCtx.globalAlpha = s.alpha * (1 - s.life / s.maxLife);
+                    sCtx.beginPath();
+                    sCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    sCtx.fill();
+                }
+                sCtx.globalAlpha = 1;
+                requestAnimationFrame(animateSparkles);
+            }
+            animateSparkles();
+
+            // 2. Setup Canvas Scratch Card
+            function initScratchCard() {
+                scratchFinished = false;
+                ctx.globalCompositeOperation = 'source-over';
+
+                const grad = ctx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+                grad.addColorStop(0, '#AA7C11');
+                grad.addColorStop(0.3, '#FFDF73');
+                grad.addColorStop(0.5, '#D4AF37');
+                grad.addColorStop(0.75, '#AA7C11');
+                grad.addColorStop(1, '#FFDF73');
+
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+                ctx.fillStyle = '#4A0E17';
+                ctx.font = 'bold 14px Montserrat, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('SCRATCH TO REVEAL DATE', scratchCanvas.width / 2, scratchCanvas.height / 2);
+
+                ctx.strokeStyle = 'rgba(74, 14, 23, 0.4)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(10, 10, scratchCanvas.width - 20, scratchCanvas.height - 20);
+            }
+            initScratchCard();
+
+            // Resize scratch canvas to match its display container
+            // FIX: only reinit if not yet revealed; if already revealed, just clear canvas
+            function resizeScratchCanvas() {
+                const wrapper = scratchCanvas.closest('.scratch-card-wrapper');
+                const w = wrapper.clientWidth;
+                const h = wrapper.clientHeight;
+                if (scratchCanvas.width !== w || scratchCanvas.height !== h) {
+                    scratchCanvas.width = w;
+                    scratchCanvas.height = h;
+                    if (scratchFinished) {
+                        ctx.clearRect(0, 0, w, h); // keep it transparent (revealed)
+                    } else {
+                        initScratchCard();
+                    }
+                }
+            }
+            window.addEventListener('resize', resizeScratchCanvas);
+            resizeScratchCanvas();
+
+            // Scratching logic
+            let isDrawing = false;
+
+            function getBrushPos(x, y) {
+                const rect = scratchCanvas.getBoundingClientRect();
+                return {
+                    x: (x - rect.left) * (scratchCanvas.width / rect.width),
+                    y: (y - rect.top) * (scratchCanvas.height / rect.height)
+                };
+            }
+
+            function scratch(x, y) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // FIX: sample only every 8th pixel (still accurate, 8x faster)
+            // and throttle the check to at most once every 300ms
+            let lastCheckTime = 0;
+            function getFilledPercentage() {
+                const imgData = ctx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height);
+                const pixels = imgData.data;
+                const total = pixels.length / 4;
+                let transparentCount = 0;
+                // sample every 8th pixel (step of 32 in the RGBA array)
+                for (let i = 3; i < pixels.length; i += 32) {
+                    if (pixels[i] < 128) { transparentCount++; }
+                }
+                // scale back to full count estimate
+                return (transparentCount / (total / 8)) * 100;
+            }
+
+            function handleScratchMove(e) {
+                if (!isDrawing || scratchFinished) return;
+                // FIX: only preventDefault on touch when over the scratch canvas
+                // This lets the rest of the page scroll normally
+                if (e.touches) e.preventDefault();
+
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const pos = getBrushPos(clientX, clientY);
+                scratch(pos.x, pos.y);
+
+                // FIX: throttle pixel check — at most once every 300ms
+                const now = Date.now();
+                if (now - lastCheckTime > 300) {
+                    lastCheckTime = now;
+                    const percentage = getFilledPercentage();
+                    if (percentage > 55) { revealDate(); }
+                }
+            }
+
+            function revealDate() {
+                scratchFinished = true;
+                scratchCanvas.classList.add('fade-out');
+
+                document.getElementById('scratch-hint').innerHTML = `<i class="fa-solid fa-heart gold-text"></i> June 14, 2027 <i class="fa-solid fa-heart gold-text"></i>`;
+
+                const countdownWrap = document.getElementById('countdown-wrapper');
+                countdownWrap.style.height = 'auto';
+                countdownWrap.style.opacity = '1';
+                countdownWrap.style.pointerEvents = 'auto';
+
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#D4AF37', '#FFDF73', '#4A0E17', '#AA7C11']
+                });
+
+                setTimeout(() => {
+                    confetti({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0 } });
+                }, 250);
+                setTimeout(() => {
+                    confetti({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1 } });
+                }, 400);
+            }
+
+            scratchCanvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getBrushPos(e.clientX, e.clientY);
+                scratch(pos.x, pos.y);
+            });
+
+            scratchCanvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                e.preventDefault(); // prevent tap delay
+                const pos = getBrushPos(e.touches[0].clientX, e.touches[0].clientY);
+                scratch(pos.x, pos.y);
+            }, { passive: false });
+
+            window.addEventListener('mousemove', handleScratchMove);
+            // FIX: attach touchmove to the canvas only (not window) so the rest
+            // of the page can still scroll freely on touch devices
+            scratchCanvas.addEventListener('touchmove', handleScratchMove, { passive: false });
+
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+            window.addEventListener('touchend', () => { isDrawing = false; });
+
+            // 3. Countdown Timer Calculation
+            const weddingDate = new Date('June 14, 2027 09:00:00').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('countdown-wrapper').innerHTML = "<div class='yes-message'>The Celebration Has Begun!</div>";
+                    return;
+                }
+
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(d).padStart(2, '0');
+                document.getElementById('hours').innerText = String(h).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+            }
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // 4. RSVP Actions
+            const btnYes = document.getElementById('rsvp-yes');
+            const btnNo = document.getElementById('rsvp-no');
+            const resultYes = document.getElementById('result-yes');
+            const resultNo = document.getElementById('result-no');
+
+            btnYes.addEventListener('click', () => {
+                resultNo.classList.remove('active');
+                resultYes.classList.add('active');
+                btnYes.style.background = 'linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%)';
+                btnYes.style.boxShadow = '0 0 15px rgba(214, 175, 55, 0.7)';
+                btnNo.style.background = 'transparent';
+                btnNo.style.borderColor = 'rgba(214, 175, 55, 0.5)';
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
+            });
+
+            btnNo.addEventListener('click', () => {
+                resultYes.classList.remove('active');
+                resultNo.classList.add('active');
+                btnNo.style.background = 'rgba(214, 175, 55, 0.2)';
+                btnNo.style.borderColor = 'var(--gold-light)';
+                btnYes.style.background = 'transparent';
+                btnYes.style.border = '1px solid rgba(214, 175, 55, 0.5)';
+                btnYes.style.color = 'var(--gold-light)';
+                btnYes.style.boxShadow = 'none';
+            });
+
+            // 5. Copy UPI Logic
+            const copyBtn = document.getElementById('copy-upi');
+            const toast = document.getElementById('toast');
+
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText('7598887669@ybl').then(() => {
+                    toast.classList.add('show');
+                    setTimeout(() => { toast.classList.remove('show'); }, 2500);
+                }).catch(err => { console.error('Failed to copy text: ', err); });
+            });
+
+            // 6. Scroll Entrance Animation (Intersection Observer)
+            const sections = document.querySelectorAll('.section-container');
+            const observerOptions = { root: null, threshold: 0.08, rootMargin: '0px' };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => { observer.observe(section); });
+
+            // 7. Lightbox — open on photo click/Enter, close on backdrop/X/Escape
+            const photoFrame = document.getElementById('photo-frame');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            function openLightbox() {
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            photoFrame.addEventListener('click', openLightbox);
+            photoFrame.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
+            });
+            lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+        });
+    </script>
+</body>
+
+</html>
